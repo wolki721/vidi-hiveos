@@ -3,7 +3,7 @@ from pathlib import Path
 import tarfile
 
 root = Path(__file__).resolve().parent
-with tarfile.open(root.parent / "npvidi-1.0.0.tar.gz", "w:gz") as archive:
+with tarfile.open(root.parent / "npvidi-1.0.1.tar.gz", "w:gz") as archive:
     for filename in ("h-config.sh", "h-manifest.conf", "h-run.sh", "h-stats.sh", "solo.py"):
         path = root / filename
         if path.is_symlink() or b"\r" in path.read_bytes():

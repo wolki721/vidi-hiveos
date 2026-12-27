@@ -8,7 +8,7 @@ import signal
 import subprocess
 import sys
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 BASE = Path("/home/user/nurserypool/vidi-mineur")
 STATS = BASE / "run/hive-solo.json"
@@ -33,7 +33,9 @@ def load_kit():
 
 def check_pool(k):
     account = k.moi()
-    with urlopen("https://network.vidichain.com/node-status.json", timeout=12) as response:
+    request = Request("https://network.vidichain.com/node-status.json",
+                      headers={"User-Agent": "npvidi/1.0.1 HiveOS"})
+    with urlopen(request, timeout=12) as response:
         status = json.load(response)
     height = int(account["pool"]["hauteur"])
     tip = int(status["tip"]["height"])
@@ -101,7 +103,7 @@ def mine(k, cards, manifest):
                     log.seek(max(0, os.fstat(log.fileno()).st_size - 32768))
                     matches = k.RE_STATS.findall(log.read().decode(errors="replace"))
                 rates.append(float(matches[-1][2]) if matches else 0)
-            data = dict(hs=rates, hs_units="hs", algo="vidi", ver="1.0.0",
+            data = dict(hs=rates, hs_units="hs", algo="vidi", ver="1.0.1",
                         uptime=int(time.time()-started), ar=[0, 0])
             tmp = STATS.with_suffix(".tmp")
             tmp.write_text(json.dumps(data))
@@ -128,7 +130,10 @@ if __name__ == "__main__":
     os.umask(0o077)
     kit = load_kit()
     if sys.argv[1:] == ["--check"]:
-        check_pool(kit)
+        try:
+            check_pool(kit)
+        except (RuntimeError, OSError) as error:
+            sys.exit(str(error))
         sys.exit(0)
     for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
         signal.signal(sig, stop)

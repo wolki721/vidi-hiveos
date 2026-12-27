@@ -12,7 +12,7 @@ HiveOS için bağımsız bağlantı paketi. Yalnızca yerel NurseryPool Linux 1.
 | Pool | Configure in miner |
 | Miner | Custom |
 | Miner name | npvidi |
-| Installation URL | https://github.com/wolki721/vidi-hiveos/releases/download/v1.0.0/npvidi-1.0.0.tar.gz |
+| Installation URL | https://github.com/wolki721/vidi-hiveos/releases/download/v1.0.1/npvidi-1.0.1.tar.gz |
 | Wallet and worker template | SOLO |
 | Pool URL | 162.19.84.16:9232 |
 
